@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-200957-4D75-JohnsonWakefieldRankThreeMoebius",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite, connected, nonmodular matroid $M$ of rank three whose J-Möbius polynomial satisfies $\\mathcal M(M,-1)=0$?",
+          "title": "Johnson–Wakefield Question 6.19 on J-Möbius vanishing for a rank-three connected nonmodular matroid",
+          "value": "The question tests whether the root at $-1$ can occur in rank three for a connected nonmodular matroid, after the paper exhibits such a root in rank four."
+        },
+        "zh": {
+          "statement": "是否存在一个秩为三的有限、连通且非模的拟阵 $M$，使得其 J-默比乌斯多项式满足 $\\mathcal M(M,-1)=0$？",
+          "title": "Johnson–Wakefield 问题 6.19：秩三连通非模拟阵的 J-默比乌斯多项式零值",
+          "value": "原文给出了以 $-1$ 为根的秩四连通非模拟阵。此题考察同样的根能否出现在秩三的连通非模拟阵中。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John Johnson",
+          "Max Wakefield"
+        ],
+        "locator": "Question 6.19, §6, p. 20, arXiv:2204.07158v1. “Is there a rank 3 non-modular connected matroid M such that 𝓜(M, −1) = 0?”",
+        "path": "README.md",
+        "prior_credit": "John Johnson and Max Wakefield pose Question 6.19 in arXiv:2204.07158v1. Theorem 6.16 gives vanishing for modular matroids and Remark 6.18 gives a connected nonmodular rank-four example. Trureturing’s fixed declaration D5.S3.Combinatorics.Matroids.JohnsonWakefieldRankThreeMoebius.result at revision 5f1bb01d92f79c036c93b564d2a7931573620ef4 proves nonvanishing for every finite rank-three connected nonmodular matroid and every J-function satisfying Definition 5.1, thereby answering the complete existence question negatively.",
+        "revision": "fe471a3a613b1d51aae8f2f021c7279a8f792d3c",
+        "sha256": "1feba7342d4451d0a62dcfd3562ebcd4b2b35fd757967919485ebcc09a1ad032"
+      },
+      "state": "preparing",
+      "target_digest": "9e5a2b1e355502489c5d211a59d24c87f86170dbf42c0a10d7f97e3a80e13596"
+    }
+  }
 }
