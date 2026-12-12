@@ -16,12 +16,12 @@
         "en": {
           "statement": "Does there exist a finite, connected, nonmodular matroid $M$ of rank three whose J-Möbius polynomial satisfies $\\mathcal M(M,-1)=0$?",
           "title": "Johnson–Wakefield Question 6.19 on J-Möbius vanishing for a rank-three connected nonmodular matroid",
-          "value": "The question tests whether the root at $-1$ can occur in rank three for a connected nonmodular matroid, after the paper exhibits such a root in rank four."
+          "value": "The paper gives a connected nonmodular matroid of rank four whose J-Möbius polynomial vanishes at minus one. The question asks whether the same root is possible for a connected nonmodular matroid of rank three."
         },
         "zh": {
           "statement": "是否存在一个秩为三的有限、连通且非模的拟阵 $M$，使得其 J-默比乌斯多项式满足 $\\mathcal M(M,-1)=0$？",
           "title": "Johnson–Wakefield 问题 6.19：秩三连通非模拟阵的 J-默比乌斯多项式零值",
-          "value": "原文给出了以 $-1$ 为根的秩四连通非模拟阵。此题考察同样的根能否出现在秩三的连通非模拟阵中。"
+          "value": "原文给出一个 J-默比乌斯多项式在负一处为零的秩四连通非模拟阵。此题追问秩三的连通非模拟阵能否有同样的根。"
         }
       },
       "source": {
@@ -29,11 +29,11 @@
           "John Johnson",
           "Max Wakefield"
         ],
-        "locator": "Question 6.19, §6, p. 20, arXiv:2204.07158v1. “Is there a rank 3 non-modular connected matroid M such that 𝓜(M, −1) = 0?”",
+        "locator": "First preprint, section six, page twenty, Question 6.19, following the rank-four example.",
         "path": "README.md",
-        "prior_credit": "John Johnson and Max Wakefield pose Question 6.19 in arXiv:2204.07158v1. Theorem 6.16 gives vanishing for modular matroids and Remark 6.18 gives a connected nonmodular rank-four example. Trureturing’s fixed declaration D5.S3.Combinatorics.Matroids.JohnsonWakefieldRankThreeMoebius.result at revision 5f1bb01d92f79c036c93b564d2a7931573620ef4 proves nonvanishing for every finite rank-three connected nonmodular matroid and every J-function satisfying Definition 5.1, thereby answering the complete existence question negatively.",
-        "revision": "fe471a3a613b1d51aae8f2f021c7279a8f792d3c",
-        "sha256": "1feba7342d4451d0a62dcfd3562ebcd4b2b35fd757967919485ebcc09a1ad032"
+        "prior_credit": "John Johnson and Max Wakefield posed Question 6.19. Their Theorem 6.16 proves vanishing at minus one for modular matroids, and their Remark 6.18 gives a connected nonmodular rank-four example with that root. The fixed Trureturing theorem proves nonvanishing at minus one for every finite rank-three connected nonmodular matroid and every integer-valued function satisfying the rectangle-sum identity of Definition 5.1. This answers Question 6.19 negatively.",
+        "revision": "5885e39d12361bc15ff459a8ffec61abcceeb8ad",
+        "sha256": "daca1df64202f0fd201734a3696cb952c187fb609c1e7beed86acb0ea66e8daf"
       },
       "state": "preparing",
       "target_digest": "9e5a2b1e355502489c5d211a59d24c87f86170dbf42c0a10d7f97e3a80e13596"
