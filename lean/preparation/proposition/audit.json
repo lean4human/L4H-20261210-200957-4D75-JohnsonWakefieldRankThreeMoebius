@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both the rank-four example and modular matroids are excluded from the witness domain by explicit conjuncts.",
+      "clause": "existence-direction",
+      "conclusion": "The proposed matroid must have J-Möbius evaluation zero at the integer minus one, as in the original yes-or-no question.",
+      "definitions": "The coefficient function is fixed on weak flags by its rectangle equation, so the existential function witness gives the canonical polynomial.",
+      "dependencies": "The statement uses the finite-matroid setting of Definition 6.2 and the J function from Definition 5.1.",
+      "hypotheses": "Rank exactly three, connectedness, and nonmodularity all apply to the same matroid inside the existential.",
+      "nonvacuity": "Theorem 5.2 ensures a J witness exists for each candidate matroid. The evaluation condition remains a substantive requirement.",
+      "quantifiers": "There must be a single finite matroid and a witness for its defining J function satisfying all conjuncts together.",
+      "scope_and_credit": "Question 6.19 belongs to Johnson and Wakefield. The separate Trureturing result supplies a negative answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank zero through rank two and rank four or above cannot satisfy the rank equality. Extraneous carrier elements play no role.",
+      "clause": "finite-rank-three",
+      "conclusion": "The existence conclusion is restricted to the finite rank-three setting of the authors' polynomial and question.",
+      "definitions": "A finite matroid may be represented on its own ground set, or in a finite carrier containing its ground set. Relabeling preserves the conditions.",
+      "dependencies": "The finite ranked setting comes from Definition 6.2. The Lean rank equality uses Mathlib extended matroid rank.",
+      "hypotheses": "The extended rank of the matroid equals exactly three. Finiteness of the carrier gives finite ranks of all subsets of the ground set.",
+      "nonvacuity": "The uniform rank-three matroid on four elements is a finite example of the required rank, and its polynomial is computed on page twenty-one.",
+      "quantifiers": "Lean existentially binds a finite carrier and a matroid on that carrier before imposing the rank and structural conditions.",
+      "scope_and_credit": "The authors' Question 6.19 fixes rank three. Their connected nonmodular rank-four example illustrates the role of this restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom flat can contain loops in a general matroid. The subtype keeps the actual bottom and includes the ground set as the top.",
+      "clause": "flat-lattice",
+      "conclusion": "The rectangle identity and the polynomial range over precisely the paper's flat lattice for the candidate matroid.",
+      "definitions": "A flat is a subset of the ground set closed in the matroid. The subtype inherits set inclusion as its order.",
+      "dependencies": "The target uses Mathlib's flat predicate and the inherited order on subsets of a type.",
+      "hypotheses": "The finite carrier and the flat predicate give a finite ranked lattice. The ground set is its greatest flat.",
+      "nonvacuity": "The ground set is always a flat, so the domain of flags already contains the constant flag at the top.",
+      "quantifiers": "Every flag variable ranges over the subtype of flats of the single matroid under consideration.",
+      "scope_and_credit": "The flat lattice is the authors' poset for matroids. The subtype expresses that lattice for the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs of equal elements and pairs involving elements outside the ground set never generate a circuit obligation.",
+      "clause": "connectedness",
+      "conclusion": "The target conjoins this connectedness predicate to rank three and nonmodularity for the same witness.",
+      "definitions": "The circuit predicate is the Mathlib matroid circuit predicate, expressing a minimal dependent subset.",
+      "dependencies": "This is the circuit characterization of matroid connectedness. The Lean predicate uses Mathlib circuits and membership.",
+      "hypotheses": "Both elements are restricted to the candidate matroid's ground set, and distinctness is an explicit premise.",
+      "nonvacuity": "The uniform rank-three matroid on four elements has its whole ground set as a circuit and satisfies this pairwise condition.",
+      "quantifiers": "For every ordered pair of distinct ground-set elements, Lean requires a circuit containing both of them.",
+      "scope_and_credit": "Johnson and Wakefield include connectedness in the question. The pinned theorem accepts that assumption in its public statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal or nested flats satisfy the equality automatically. The failure must involve a genuine pair of flats with positive modular defect.",
+      "clause": "nonmodularity",
+      "conclusion": "The existential witness satisfies the negation of modularity, which expresses the source's nonmodular condition.",
+      "definitions": "The equality compares the sum of the two ranks with the sum of the ranks of their set union and intersection.",
+      "dependencies": "The modular equality is the rank definition of a modular flat pair. The target uses Mathlib extended ranks, which are finite here.",
+      "hypotheses": "The flat predicates apply to both inputs. The ambient set union may be replaced by its closure without changing its rank.",
+      "nonvacuity": "In the uniform rank-three matroid on four elements, two disjoint rank-two flats have rank-three union and rank-zero intersection.",
+      "quantifiers": "The modularity predicate quantifies over every pair of flats. Its negation requires a pair for which the rank equality fails.",
+      "scope_and_credit": "Nonmodularity is stated in Question 6.19, and the paper's Theorem 6.16 supplies the separate modular vanishing result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant triple yields a singleton rectangle and forces the diagonal J value to be one. Repeated flats on one side are allowed.",
+      "clause": "j-rectangle",
+      "conclusion": "The sum equals the three-variable delta, with value one when all three flats coincide and zero for every other flag.",
+      "definitions": "The summand is the integer value at the first interval choice, the fixed middle flat, and the second interval choice in that order.",
+      "dependencies": "Definitions 3.1 and 3.3 on page six supply the rectangle bounds and the diagonal delta used in Definition 5.1.",
+      "hypotheses": "The inequalities permit equality at either endpoint. All interval elements are flats of the same finite matroid.",
+      "nonvacuity": "Theorem 5.2 gives existence by multiplying ordinary Möbius values on the consecutive intervals and uniqueness on weak flags.",
+      "quantifiers": "For every weakly increasing triple, Lean sums over all choices in the two closed intervals while keeping the middle flat fixed.",
+      "scope_and_credit": "Johnson and Wakefield define the J function. The curried Lean function may take arbitrary values off flags, which never enter either sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant flag at the top gives exponent zero. A weak flag may have repeated flats and must still contribute its term.",
+      "clause": "polynomial",
+      "conclusion": "Each flag contributes one monomial with the stated coefficient and exponent. Summing yields the polynomial of Definition 6.2.",
+      "definitions": "The coefficient is the J value in the integer polynomial ring. The exponent is three times the ground-set rank less the three flat ranks.",
+      "dependencies": "The source uses the ranked flat lattice and Definition 6.2. Lean uses extended rank converted to natural rank and integer polynomial monomials.",
+      "hypotheses": "Each flat rank is finite and at most the ground-set rank, so natural-number subtraction in the target preserves the paper's exponent.",
+      "nonvacuity": "The finite set of flats gives finite sums, and Definition 5.1 and Theorem 5.2 supply a coefficient on every flag.",
+      "quantifiers": "The polynomial sum uses every weakly increasing triple of flats, including all triples with repeated entries.",
+      "scope_and_credit": "This is the J-Möbius polynomial from Definition 6.2, which the authors distinguish from their J-characteristic polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The evaluation is at minus one, and terms of exponent zero keep their constant value under this substitution.",
+      "clause": "evaluation",
+      "conclusion": "Zero evaluation at minus one is the precise witness condition in Question 6.19. The separate disproof is of this existence proposition.",
+      "definitions": "Polynomial evaluation substitutes the integer minus one for the indeterminate and compares the resulting integer to zero.",
+      "dependencies": "The evaluation uses the integer polynomial of Definition 6.2, defined in Lean from the same J witness as the rectangle condition.",
+      "hypotheses": "The preceding conjunct requires that the chosen J function satisfies the rectangle identity on every weak flag.",
+      "nonvacuity": "The J function exists by Theorem 5.2. The paper's rank-four example shows that this root condition can occur outside rank three.",
+      "quantifiers": "The evaluation constraint applies to the polynomial built from the same matroid and J witness chosen by the existential.",
+      "scope_and_credit": "The authors pose the zero-value condition. The fixed Trureturing declaration proves nonvanishing for each admissible witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "51a98bfd40f8b449163ded4210494db57c256f7a6b5c890bf9f9f1421c3eaf0b",
+  "repository": "lean4human/L4H-20261210-200957-4D75-JohnsonWakefieldRankThreeMoebius",
+  "reviewer_operation": "site-review-CEe59RU1tm7UT6hdVzuFufGpHxh6Ku6vLgyJ1wXiEOQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete Question 6.19 and the source definitions agree with the frozen manuscript and Lean declaration. The finite rank-three candidate is connected and nonmodular. Its flat lattice supplies every weak flag, the integer J function satisfies the defining rectangle identity, and the same function determines the polynomial that must vanish at minus one. The question is posed as existence. The motivating rank-four example and the neighboring classification, enumeration and valuation questions retain their separate scopes.",
+  "source_digest": "daca1df64202f0fd201734a3696cb952c187fb609c1e7beed86acb0ea66e8daf",
+  "target_id": "proposition"
+}
