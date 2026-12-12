@@ -24,6 +24,30 @@
           "value": "原文给出一个 J-默比乌斯多项式在负一处为零的秩四连通非模拟阵。此题追问秩三的连通非模拟阵能否有同样的根。"
         }
       },
+      "review": {
+        "boundary_cases": "Weak inequalities keep flags with repeated flats in both sums. The diagonal rectangle has one term, and every other rectangle has sum zero. The modular and rank-four cases lie outside the proposed witness hypotheses.",
+        "correspondence": {
+          "conclusion": "The polynomial formed from the defining J function must evaluate to zero at the integer minus one. The top-level quantifier is existential, following the question as asked.",
+          "correspondence": "Lean uses finite types for the finite ground set up to relabeling, extended matroid ranks for the modular equality, and natural ranks for polynomial exponents. The checked rank bounds make those exponents agree with Definition 6.2.",
+          "definitions": "The flat subtype is ordered by inclusion. Definition 5.1 supplies the integer-valued rectangle equation on weak flags and Definition 6.2 supplies the polynomial with the sum of rank deficits as exponent.",
+          "hypotheses": "The setting is finite as in Definition 6.2. The proposed witness has rank exactly three, circuit connectedness on its ground set, and a failure of modular rank equality for a pair of flats.",
+          "reviewer": "site-review-CEe59RU1tm7UT6hdVzuFufGpHxh6Ku6vLgyJ1wXiEOQ",
+          "scope": "The original authors asked a rank-three existence question. The rank-four example motivates it, and the separate classification, enumeration and valuation questions have their own source coordinates.",
+          "source_statement": "Question 6.19 on page twenty of the first preprint asks whether the J-Möbius polynomial can vanish at minus one for a connected nonmodular matroid of rank three."
+        },
+        "dependencies": "The target uses Mathlib matroid ranks, flats and circuits, finite-support sums and integer polynomials. The original definitions come from the first preprint. The separate disproof imports the pinned Trureturing theorem.",
+        "domains": "The matroid has a finite carrier. The ground set and flats are subsets of that carrier. The J function takes integer values, and the resulting polynomial and its evaluation have integer coefficients and values.",
+        "evidence": {
+          "audit_sha256": "3adeb98a17e99e129cd027f5a2c8039ee25c407757ee9b35dc61340ee91aa659",
+          "owner_pull_request": 1,
+          "proposal_sha256": "51a98bfd40f8b449163ded4210494db57c256f7a6b5c890bf9f9f1421c3eaf0b"
+        },
+        "nonvacuity": "Theorem 5.2 gives the J function on each finite flat lattice. The uniform rank-three matroid on four elements shows the matroid hypotheses are compatible, and the original paper computes its polynomial.",
+        "preparer": "site-publication-5885e39d12361bc15ff459a8ffec61abcceeb8ad",
+        "reviewer": "site-review-CEe59RU1tm7UT6hdVzuFufGpHxh6Ku6vLgyJ1wXiEOQ",
+        "source_sha256": "daca1df64202f0fd201734a3696cb952c187fb609c1e7beed86acb0ea66e8daf",
+        "target_digest": "9e5a2b1e355502489c5d211a59d24c87f86170dbf42c0a10d7f97e3a80e13596"
+      },
       "source": {
         "authors": [
           "John Johnson",
@@ -35,7 +59,7 @@
         "revision": "5885e39d12361bc15ff459a8ffec61abcceeb8ad",
         "sha256": "daca1df64202f0fd201734a3696cb952c187fb609c1e7beed86acb0ea66e8daf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9e5a2b1e355502489c5d211a59d24c87f86170dbf42c0a10d7f97e3a80e13596"
     }
   }
