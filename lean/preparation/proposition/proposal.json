@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite, connected, nonmodular matroid $M$ of rank three whose J-Möbius polynomial satisfies $\\mathcal M(M,-1)=0$?",
+      "id": "existence-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (α : Type) (_ : Finite α) (M : Matroid α),\n    M.eRank = 3 ∧ JohnsonWakefieldQ619.Connected M ∧ ¬ JohnsonWakefieldQ619.Modular M ∧\n      ∃ J : JohnsonWakefieldQ619.Flats M → JohnsonWakefieldQ619.Flats M →\n          JohnsonWakefieldQ619.Flats M → ℤ,\n        JohnsonWakefieldQ619.IsJFunction M J ∧\n          (JohnsonWakefieldQ619.moebiusPolynomial M J).eval (-1) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite, connected, nonmodular matroid $M$ of rank three",
+      "id": "finite-rank-three",
+      "lean_fragment": "  ∃ (α : Type) (_ : Finite α) (M : Matroid α),\n    M.eRank = 3 ∧ JohnsonWakefieldQ619.Connected M ∧ ¬ JohnsonWakefieldQ619.Modular M ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $E(M)$ for the ground set and $L(M)$ for the lattice of flats ordered by inclusion.",
+      "id": "flat-lattice",
+      "lean_fragment": "abbrev JohnsonWakefieldQ619.Flats {α : Type*} (M : Matroid α) :=\n  {F : Set α // M.IsFlat F}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Connectedness means that every pair of distinct elements of $E(M)$ lies in a common circuit.",
+      "id": "connectedness",
+      "lean_fragment": "def JohnsonWakefieldQ619.Connected {α : Type*} (M : Matroid α) : Prop :=\n  ∀ e ∈ M.E, ∀ f ∈ M.E, e ≠ f → ∃ C, M.IsCircuit C ∧ e ∈ C ∧ f ∈ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matroid is modular if every pair of flats $F,G$ satisfies $r(F)+r(G)=r(F\\cup G)+r(F\\cap G)$.",
+      "id": "nonmodularity",
+      "lean_fragment": "def JohnsonWakefieldQ619.Modular {α : Type*} (M : Matroid α) : Prop :=\n  ∀ F G : Set α, M.IsFlat F → M.IsFlat G →\n    M.eRk F + M.eRk G = M.eRk (F ∪ G) + M.eRk (F ∩ G)\n\n/-- Question 6.19, with the existential direction posed in the paper. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (α : Type) (_ : Finite α) (M : Matroid α),\n    M.eRank = 3 ∧ JohnsonWakefieldQ619.Connected M ∧ ¬ JohnsonWakefieldQ619.Modular M ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each weakly increasing triple $x\\le y\\le z$ in $L(M)$, Definition 5.1 determines the integer-valued function $J$ by\n\n$$\\sum_{x\\le a\\le y\\le b\\le z} J(a,y,b)=\\delta_3(x,y,z),\\qquad \\delta_3(x,y,z)=\\begin{cases}1 & x=y=z,\\\\0 & \\text{otherwise.}\\end{cases}$$",
+      "id": "j-rectangle",
+      "lean_fragment": "def JohnsonWakefieldQ619.IsJFunction {α : Type*} (M : Matroid α)\n    (J : JohnsonWakefieldQ619.Flats M → JohnsonWakefieldQ619.Flats M → JohnsonWakefieldQ619.Flats M → ℤ) : Prop := by\n  classical\n  exact ∀ x y z : JohnsonWakefieldQ619.Flats M, x ≤ y → y ≤ z →\n    (∑ᶠ (a : JohnsonWakefieldQ619.Flats M) (_ : x ≤ a ∧ a ≤ y)\n      (b : JohnsonWakefieldQ619.Flats M) (_ : y ≤ b ∧ b ≤ z), J a y b) =\n        if x = y ∧ y = z then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Definition 6.2, write $r(M)=r(E(M))$. The J-Möbius polynomial is\n\n$$\\mathcal M(M,t)=\\sum_{\\substack{x,y,z\\in L(M)\\\\x\\le y\\le z}} J(x,y,z)\\,t^{3r(M)-r(x)-r(y)-r(z)}.$$",
+      "id": "polynomial",
+      "lean_fragment": "noncomputable def JohnsonWakefieldQ619.moebiusPolynomial {α : Type*} (M : Matroid α)\n    (J : JohnsonWakefieldQ619.Flats M → JohnsonWakefieldQ619.Flats M → JohnsonWakefieldQ619.Flats M → ℤ) : ℤ[X] :=\n  ∑ᶠ (x : JohnsonWakefieldQ619.Flats M) (y : JohnsonWakefieldQ619.Flats M)\n    (z : JohnsonWakefieldQ619.Flats M) (_ : x ≤ y ∧ y ≤ z),\n      C (J x y z) * X ^ (3 * JohnsonWakefieldQ619.rank M M.E -\n        JohnsonWakefieldQ619.rank M x.1 - JohnsonWakefieldQ619.rank M y.1 -\n        JohnsonWakefieldQ619.rank M z.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose J-Möbius polynomial satisfies $\\mathcal M(M,-1)=0$?",
+      "id": "evaluation",
+      "lean_fragment": "        JohnsonWakefieldQ619.IsJFunction M J ∧\n          (JohnsonWakefieldQ619.moebiusPolynomial M J).eval (-1) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5885e39d12361bc15ff459a8ffec61abcceeb8ad",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the existence question for finite matroids using the lattice of flats and the defining rectangle sum. The fixed Trureturing result answers it negatively by establishing nonzero evaluation at minus one for every admissible rank-three matroid.",
+      "credit": "John Johnson and Max Wakefield posed Question 6.19 in the first version of their paper. Trureturing supplies the prior formal disproof. The motivating modular vanishing theorem and the rank-four example are due to Johnson and Wakefield.",
+      "motivation": "Johnson and Wakefield proved that the J-Möbius polynomial of a modular matroid vanishes at minus one. Their connected nonmodular example of rank four has the same root. Question 6.19 asks whether such an example can occur already in rank three.",
+      "statement": "Does there exist a finite, connected, nonmodular matroid $M$ of rank three whose J-Möbius polynomial satisfies $\\mathcal M(M,-1)=0$?",
+      "title": "Johnson–Wakefield Question 6.19 on J-Möbius vanishing for a rank-three connected nonmodular matroid"
+    },
+    "zh": {
+      "contribution": "Lean 目标采用平坦格和矩形求和定义，保留原文对有限拟阵的存在性提问。Trureturing 的固定声明证明每个满足条件的秩三拟阵的多项式在负一处均非零，从而否证该存在命题。",
+      "credit": "约翰·约翰逊与马克斯·韦克菲尔德在论文第一版提出问题 6.19，并给出作为动机的模性零值定理和秩四例子。已有的形式化否证归功于 Trureturing。",
+      "motivation": "约翰·约翰逊与马克斯·韦克菲尔德证明了模拟阵的 J-默比乌斯多项式在负一处为零，并给出了具有同一根的秩四连通非模拟阵。他们在问题 6.19 中追问秩三时能否出现这样的例子。",
+      "statement": "是否存在一个秩为三的有限、连通且非模的拟阵 $M$，使得其 J-默比乌斯多项式满足 $\\mathcal M(M,-1)=0$？",
+      "title": "Johnson–Wakefield 问题 6.19：秩三连通非模拟阵的 J-默比乌斯多项式零值"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-200957-4D75-JohnsonWakefieldRankThreeMoebius",
+  "review_scope": {
+    "boundary_cases": "Weak inequalities keep flags with repeated flats in both sums. The diagonal rectangle has one term, and every other rectangle has sum zero. The modular and rank-four cases lie outside the proposed witness hypotheses.",
+    "correspondence": {
+      "conclusion": "The polynomial formed from the defining J function must evaluate to zero at the integer minus one. The top-level quantifier is existential, following the question as asked.",
+      "correspondence": "Lean uses finite types for the finite ground set up to relabeling, extended matroid ranks for the modular equality, and natural ranks for polynomial exponents. The checked rank bounds make those exponents agree with Definition 6.2.",
+      "definitions": "The flat subtype is ordered by inclusion. Definition 5.1 supplies the integer-valued rectangle equation on weak flags and Definition 6.2 supplies the polynomial with the sum of rank deficits as exponent.",
+      "hypotheses": "The setting is finite as in Definition 6.2. The proposed witness has rank exactly three, circuit connectedness on its ground set, and a failure of modular rank equality for a pair of flats.",
+      "reviewer": "site-review-CEe59RU1tm7UT6hdVzuFufGpHxh6Ku6vLgyJ1wXiEOQ",
+      "scope": "The original authors asked a rank-three existence question. The rank-four example motivates it, and the separate classification, enumeration and valuation questions have their own source coordinates.",
+      "source_statement": "Question 6.19 on page twenty of the first preprint asks whether the J-Möbius polynomial can vanish at minus one for a connected nonmodular matroid of rank three."
+    },
+    "dependencies": "The target uses Mathlib matroid ranks, flats and circuits, finite-support sums and integer polynomials. The original definitions come from the first preprint. The separate disproof imports the pinned Trureturing theorem.",
+    "domains": "The matroid has a finite carrier. The ground set and flats are subsets of that carrier. The J function takes integer values, and the resulting polynomial and its evaluation have integer coefficients and values.",
+    "nonvacuity": "Theorem 5.2 gives the J function on each finite flat lattice. The uniform rank-three matroid on four elements shows the matroid hypotheses are compatible, and the original paper computes its polynomial.",
+    "preparer": "site-publication-5885e39d12361bc15ff459a8ffec61abcceeb8ad",
+    "reviewer": "site-review-CEe59RU1tm7UT6hdVzuFufGpHxh6Ku6vLgyJ1wXiEOQ",
+    "source_sha256": "daca1df64202f0fd201734a3696cb952c187fb609c1e7beed86acb0ea66e8daf",
+    "target_digest": "9e5a2b1e355502489c5d211a59d24c87f86170dbf42c0a10d7f97e3a80e13596"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John Johnson",
+      "Max Wakefield"
+    ],
+    "locator": "First preprint, section six, page twenty, Question 6.19, following the rank-four example.",
+    "path": "README.md",
+    "prior_credit": "John Johnson and Max Wakefield posed Question 6.19. Their Theorem 6.16 proves vanishing at minus one for modular matroids, and their Remark 6.18 gives a connected nonmodular rank-four example with that root. The fixed Trureturing theorem proves nonvanishing at minus one for every finite rank-three connected nonmodular matroid and every integer-valued function satisfying the rectangle-sum identity of Definition 5.1. This answers Question 6.19 negatively.",
+    "revision": "5885e39d12361bc15ff459a8ffec61abcceeb8ad",
+    "sha256": "daca1df64202f0fd201734a3696cb952c187fb609c1e7beed86acb0ea66e8daf"
+  },
+  "source_digest": "daca1df64202f0fd201734a3696cb952c187fb609c1e7beed86acb0ea66e8daf",
+  "sources": {
+    "README.md": {
+      "sha256": "daca1df64202f0fd201734a3696cb952c187fb609c1e7beed86acb0ea66e8daf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- The flats of a matroid, ordered by inclusion. -/\nabbrev JohnsonWakefieldQ619.Flats {α : Type*} (M : Matroid α) :=\n  {F : Set α // M.IsFlat F}\n\n/-- The rank of a flat, as a natural number in the finite setting. -/\nnoncomputable def JohnsonWakefieldQ619.rank {α : Type*} (M : Matroid α) (F : Set α) : ℕ :=\n  (M.eRk F).toNat\n\n/-- Definition 5.1, imposed on every weakly increasing triple of flats. -/\ndef JohnsonWakefieldQ619.IsJFunction {α : Type*} (M : Matroid α)\n    (J : JohnsonWakefieldQ619.Flats M → JohnsonWakefieldQ619.Flats M → JohnsonWakefieldQ619.Flats M → ℤ) : Prop := by\n  classical\n  exact ∀ x y z : JohnsonWakefieldQ619.Flats M, x ≤ y → y ≤ z →\n    (∑ᶠ (a : JohnsonWakefieldQ619.Flats M) (_ : x ≤ a ∧ a ≤ y)\n      (b : JohnsonWakefieldQ619.Flats M) (_ : y ≤ b ∧ b ≤ z), J a y b) =\n        if x = y ∧ y = z then 1 else 0\n\n/-- The J-Möbius polynomial of the lattice of flats in Definition 6.2. -/\nnoncomputable def JohnsonWakefieldQ619.moebiusPolynomial {α : Type*} (M : Matroid α)\n    (J : JohnsonWakefieldQ619.Flats M → JohnsonWakefieldQ619.Flats M → JohnsonWakefieldQ619.Flats M → ℤ) : ℤ[X] :=\n  ∑ᶠ (x : JohnsonWakefieldQ619.Flats M) (y : JohnsonWakefieldQ619.Flats M)\n    (z : JohnsonWakefieldQ619.Flats M) (_ : x ≤ y ∧ y ≤ z),\n      C (J x y z) * X ^ (3 * JohnsonWakefieldQ619.rank M M.E -\n        JohnsonWakefieldQ619.rank M x.1 - JohnsonWakefieldQ619.rank M y.1 -\n        JohnsonWakefieldQ619.rank M z.1)\n\n/-- Every two distinct elements of the ground set lie in a common circuit. -/\ndef JohnsonWakefieldQ619.Connected {α : Type*} (M : Matroid α) : Prop :=\n  ∀ e ∈ M.E, ∀ f ∈ M.E, e ≠ f → ∃ C, M.IsCircuit C ∧ e ∈ C ∧ f ∈ C\n\n/-- The modular rank equality holds for every pair of flats. -/\ndef JohnsonWakefieldQ619.Modular {α : Type*} (M : Matroid α) : Prop :=\n  ∀ F G : Set α, M.IsFlat F → M.IsFlat G →\n    M.eRk F + M.eRk G = M.eRk (F ∪ G) + M.eRk (F ∩ G)\n\n/-- Question 6.19, with the existential direction posed in the paper. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (α : Type) (_ : Finite α) (M : Matroid α),\n    M.eRank = 3 ∧ JohnsonWakefieldQ619.Connected M ∧ ¬ JohnsonWakefieldQ619.Modular M ∧\n      ∃ J : JohnsonWakefieldQ619.Flats M → JohnsonWakefieldQ619.Flats M →\n          JohnsonWakefieldQ619.Flats M → ℤ,\n        JohnsonWakefieldQ619.IsJFunction M J ∧\n          (JohnsonWakefieldQ619.moebiusPolynomial M J).eval (-1) = 0\n",
+    "state": "preparing",
+    "target_digest": "9e5a2b1e355502489c5d211a59d24c87f86170dbf42c0a10d7f97e3a80e13596"
+  },
+  "target_id": "proposition"
+}
